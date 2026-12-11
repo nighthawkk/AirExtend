@@ -1187,6 +1187,12 @@ code {
     align-items: flex-start;
   }
   .screen-viewport {
-    height: 360px;
+    height: 310px;
+  }
+  .audio-viz {
+    height: 42px;
+  }
+  .desk-shell {
+    padding: 14px;
   }
 }
