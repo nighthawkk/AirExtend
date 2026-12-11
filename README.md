@@ -7,6 +7,7 @@
 Turn **any device** — **iPad, iPhone, Android tablet/phone, Android TV, or laptop** — into a **60fps wireless extended secondary monitor** with touch, trackpad, keyboard, and live system audio (bringing Apple Mac Sidecar / Continuity-style second-screen workflows to Windows, Android, and iOS).
 
 [![Try Live Interactive Demo](https://img.shields.io/badge/Live_Demo-Try_in_Browser-38bdf8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://nighthawkk.github.io/AirExtend/)
+[![Download v1.0.0](https://img.shields.io/github/v/release/nighthawkk/AirExtend?label=Download&style=for-the-badge&color=f59e0b)](https://github.com/nighthawkk/AirExtend/releases/latest)
 [![GitHub Stars](https://img.shields.io/github/stars/nighthawkk/AirExtend?style=for-the-badge&color=6366f1)](https://github.com/nighthawkk/AirExtend/stargazers)
 [![MIT License](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
 [![Install](https://img.shields.io/badge/Install-Zero%20App%20Store-0f172a?style=for-the-badge)](https://nighthawkk.github.io/AirExtend/)
@@ -34,7 +35,7 @@ Turn **any device** — **iPad, iPhone, Android tablet/phone, Android TV, or lap
 
 ## 2-Step Zero-Terminal Quickstart (Windows 10/11)
 
-1. **Install once:** Double-click [`Install-AirExtend.bat`](Install-AirExtend.bat)  
+1. **Install once:** Download [`AirExtend-v1.0.0.zip`](https://github.com/nighthawkk/AirExtend/releases/latest), unzip, and double-click [`Install-AirExtend.bat`](Install-AirExtend.bat)  
    *(Installs FFmpeg, signed Virtual Display Driver, WASAPI system audio loopback, firewall rule for port `8787`, and creates an **AirExtend** Desktop shortcut.)*
 2. **Start & connect:** Double-click **AirExtend** on your Desktop (or [`Start-AirExtend.bat`](Start-AirExtend.bat))  
    - The **AirExtend Host Dashboard** opens automatically in your browser with a live 4-step readiness checklist, 1-click buttons for Display Settings / Virtual Display Control, and scannable QR codes.
