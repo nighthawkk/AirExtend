@@ -1,0 +1,39 @@
+# Dependencies & build outputs
+node_modules/
+**/dist/
+*.tsbuildinfo
+
+# Logs & env
+*.log
+npm-debug.log*
+.env
+.env.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Large rendered demo media (upload MP4s to GitHub README / Releases instead)
+demo/*.mp4
+demo/assets/soundtrack.wav
+demo/work/
+demo/previews/
+
+# Android build artifacts
+hosts/android/.gradle/
+hosts/android/build/
+hosts/android/**/build/
+hosts/android/local.properties
+
+# Apple / Xcode / SwiftPM artifacts
+**/xcuserdata/
+DerivedData/
+.build/
+.swiftpm/

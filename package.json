@@ -1,0 +1,19 @@
+{
+  "name": "airextend",
+  "version": "0.2.0",
+  "private": true,
+  "description": "AirExtend — Wireless secondary monitor for iPad, iPhone, Android, Android TV, tablets, and laptops (Mac Sidecar / Handoff style)",
+  "workspaces": [
+    "packages/*",
+    "hosts/windows"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=packages/protocol && npm run build --workspace=packages/web-client && npm run build --workspace=hosts/windows",
+    "test": "npm test --workspace=packages/protocol && npm test --workspace=hosts/windows",
+    "dev:windows": "npm run dev --workspace=hosts/windows",
+    "start:windows": "npm run start --workspace=hosts/windows"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

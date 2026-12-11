@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="AirExtend" />
+    <meta name="theme-color" content="#090b10" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <title>AirExtend — Wireless Secondary Monitor</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="connect-screen" class="connect-screen">
+        <div class="connect-card">
+          <div class="brand">
+            <img src="./icon.svg" alt="AirExtend" class="brand-icon" />
+            <div>
+              <h1>AirExtend</h1>
+              <p class="subtitle">Wireless Secondary Monitor for Any Screen</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              <span>Host Address (LAN / Hotspot)</span>
+              <input id="host-input" type="text" placeholder="192.168.1.50:8787" autocomplete="off" autocapitalize="off" />
+            </label>
+            <label>
+              <span>Device Preset</span>
+              <select id="preset-select">
+                <option value="tablet">iPad / Tablet (Touch + Smooth 60fps)</option>
+                <option value="phone">iPhone / Android Phone (Trackpad + Compact)</option>
+                <option value="tv">Android TV / Smart TV (View Only + Auto-Hide HUD)</option>
+                <option value="laptop">Laptop / Desktop Browser (Mouse + Keyboard)</option>
+              </select>
+            </label>
+            <div class="row-2">
+              <label>
+                <span>Target FPS</span>
+                <select id="fps-select">
+                  <option value="60" selected>60 fps (Recommended)</option>
+                  <option value="30">30 fps (Low Bandwidth)</option>
+                </select>
+              </label>
+              <label>
+                <span>Bitrate</span>
+                <select id="bitrate-select">
+                  <option value="4000">4 Mbps</option>
+                  <option value="6000" selected>6 Mbps (Recommended)</option>
+                  <option value="12000">12 Mbps</option>
+                </select>
+              </label>
+            </div>
+            <div class="row-2">
+              <label>
+                <span>Encoder</span>
+                <select id="encoder-select">
+                  <option value="vp8" selected>VP8 (60fps Multi-Thread)</option>
+                  <option value="nvenc">H.264 NVENC (GPU)</option>
+                  <option value="x264">H.264 x264</option>
+                </select>
+              </label>
+              <label>
+                <span>Stream Resolution</span>
+                <select id="res-select">
+                  <option value="1280" selected>1280px (Ultra-Fast)</option>
+                  <option value="1600">1600px (Smooth 60fps)</option>
+                  <option value="0">Native Monitor</option>
+                </select>
+              </label>
+            </div>
+            <label id="pin-row" class="hidden">
+              <span>Pairing PIN</span>
+              <input id="pin-input" type="password" inputmode="numeric" placeholder="Optional PIN" />
+            </label>
+          </div>
+
+          <button id="connect-btn" class="primary-btn">Connect Display</button>
+          <p id="status-msg" class="status-msg">Ready to connect</p>
+
+          <div class="pwa-tip">
+            <strong>Works Everywhere:</strong> On iPad/iPhone Safari tap <em>Share → Add to Home Screen</em> for edge-to-edge fullscreen. On Android TV, use any browser with <code>?preset=tv</code>.
+          </div>
+        </div>
+      </div>
+
+      <div id="stage" class="stage hidden">
+        <video id="remote-video" autoplay playsinline muted></video>
+        <audio id="remote-audio" autoplay playsinline></audio>
+        <div id="input-surface" class="input-surface"></div>
+        <div id="cursor-dot" class="cursor-dot hidden"></div>
+        <input
+          id="virtual-kb-input"
+          class="virtual-kb-input"
+          type="text"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+        />
+        <div id="hud" class="hud"></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
