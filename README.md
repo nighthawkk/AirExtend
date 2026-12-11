@@ -4,11 +4,7 @@ Turn **any device** — **iPad, iPhone, Android tablet/phone, Android TV, or lap
 
 > **Try it live in your browser (no install):** [**Launch AirExtend Interactive Demo →**](https://nighthawkk.github.io/AirExtend/)
 
-<p align="center">
-  <a href="https://nighthawkk.github.io/AirExtend/">
-    <img src="docs/demo-preview.gif" alt="AirExtend Interactive Live Demo (9:16)" width="360" />
-  </a>
-</p>
+[![AirExtend Interactive Live Demo](docs/demo-preview.gif)](https://nighthawkk.github.io/AirExtend/)
 
 ---
 
