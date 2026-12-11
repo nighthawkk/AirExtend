@@ -118,13 +118,11 @@ Sidecar only works between a Mac and an iPad. Paid alternatives lock audio, touc
 ```text
 Apple Sidecar only works on Mac.
 
-So I built AirExtend — turn ANY iPad, iPhone, Android, Android TV, or spare laptop into a 60fps wireless extended second monitor for Windows.
+So I built AirExtend — turn ANY iPad, iPhone, Android, Android TV, or laptop into a 60fps wireless second monitor for Windows.
 
-• Zero App Store install (just scan a QR code)
-• Touch, Trackpad, Keyboard + Live PC Audio
-• 100% Free & Open Source (MIT)
-
-Thread + live demo 👇
+• Zero App Store install (scan a QR code)
+• Touch, Trackpad, Keyboard + Audio
+• Free & Open Source (MIT) 👇
 ```
 
 - **Tweet 2 (Reply to Tweet 1 — attach links here):**
