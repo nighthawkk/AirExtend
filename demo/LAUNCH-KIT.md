@@ -118,9 +118,9 @@ Sidecar only works between a Mac and an iPad. Paid alternatives lock audio, touc
 ```text
 Apple Sidecar only works on Mac.
 
-So I built AirExtend — turn ANY iPad, iPhone, Android, Android TV, or laptop into a 60fps wireless second monitor for Windows.
+So I built AirExtend — turn any iPad, iPhone, Android, Android TV, or laptop into a 60fps wireless second monitor for Windows.
 
-• Zero App Store install (scan a QR code)
+• Zero App Store install (QR code)
 • Touch, Trackpad, Keyboard + Audio
 • Free & Open Source (MIT) 👇
 ```
@@ -138,10 +138,10 @@ Grab the 1-click Windows v1.0.0 ZIP & full source on GitHub:
 ```text
 Under the hood on Windows:
 
-• Signed IddCx Virtual Display Driver (true extended monitor, not just mirror)
+• Signed IddCx Virtual Display Driver (true extended monitor)
 • FFmpeg ddagrab + multi-thread VP8 / NVENC -> WebRTC
-• WASAPI loopback resampled 48kHz Opus audio (+ Safari autoplay unlock)
-• DPI-aware Win32 SendInput over binary DataChannel
+• WASAPI loopback 48kHz Opus audio (+ Safari unlock)
+• DPI-aware Win32 SendInput over DataChannel
 ```
 
 - **Tweet 4 (Reply to Tweet 3 — CTA):**
