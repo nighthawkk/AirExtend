@@ -1,10 +1,34 @@
-# AirExtend — Wireless Secondary Monitor for Any Screen
+<div align="center">
 
-Turn **any device** — **iPad, iPhone, Android tablet/phone, Android TV, or laptop** — into a wireless extended secondary monitor (bringing an Apple Mac Sidecar / Continuity-style second-screen experience to Windows, Android, and iOS).
+# AirExtend
 
-> **Try it live in your browser (no install):** [**Launch AirExtend Interactive Demo →**](https://nighthawkk.github.io/AirExtend/)
+### Sidecar-Class Wireless Second Screen — For Any Device
+
+Turn **any device** — **iPad, iPhone, Android tablet/phone, Android TV, or laptop** — into a **60fps wireless extended secondary monitor** with touch, trackpad, keyboard, and live system audio (bringing Apple Mac Sidecar / Continuity-style second-screen workflows to Windows, Android, and iOS).
+
+[![Try Live Interactive Demo](https://img.shields.io/badge/Live_Demo-Try_in_Browser-38bdf8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://nighthawkk.github.io/AirExtend/)
+[![GitHub Stars](https://img.shields.io/github/stars/nighthawkk/AirExtend?style=for-the-badge&color=6366f1)](https://github.com/nighthawkk/AirExtend/stargazers)
+[![MIT License](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
+[![Install](https://img.shields.io/badge/Install-Zero%20App%20Store-0f172a?style=for-the-badge)](https://nighthawkk.github.io/AirExtend/)
 
 [![AirExtend Interactive Live Demo](docs/demo-preview.gif)](https://nighthawkk.github.io/AirExtend/)
+
+> **[Launch Interactive Live Demo in Browser →](https://nighthawkk.github.io/AirExtend/)** *(Zero install — drag windows across `DISPLAY1` → `DISPLAY12`, test presets & Host QR dashboard)*
+
+</div>
+
+---
+
+## Why AirExtend?
+
+| Feature | **AirExtend (Free & Open Source)** | **Apple Sidecar** | **Duet Display** | **spacedesk** |
+| :--- | :---: | :---: | :---: | :---: |
+| **Price** | **100% Free (MIT)** | Mac + iPad only | Subscription | Free / Paid commercial |
+| **Windows 10/11 Host** | **Yes** | No | Yes | Yes |
+| **Any Receiver (iPad, iPhone, Android, TV, Laptop)** | **Yes (via Browser / PWA)** | iPad only | App required | App required |
+| **App Store / Play Store Install Needed?** | **No — scan QR code** | Built-in | Yes | Yes |
+| **True Extended Monitor (`DISPLAY12`)** | **Yes (Signed IddCx)** | Yes | Yes | Yes |
+| **Touch + Trackpad + Keyboard + Live Audio** | **Yes** | Yes | Paid tiers | Partial |
 
 ---
 
@@ -59,3 +83,13 @@ AirExtend automatically detects your receiver and picks the best preset (or you 
 - **Android Host:** [`hosts/android/README.md`](hosts/android/README.md) (Android Studio + Shizuku Wireless Debugging)
 - **iPhone Host:** [`hosts/iphone/README.md`](hosts/iphone/README.md) (Xcode + Broadcast Upload Extension)
 - **Native Swift/Metal iPadOS Client:** [`clients/ipad-native/README.md`](clients/ipad-native/README.md) (`VideoToolbox` + `CVMetalTextureCache` 120Hz ProMotion + `WiFiAware`)
+
+---
+
+<div align="center">
+
+### Like AirExtend?
+
+[**Try the Live Interactive Demo**](https://nighthawkk.github.io/AirExtend/) · [**Give it a Star on GitHub**](https://github.com/nighthawkk/AirExtend) · **MIT Licensed**
+
+</div>
