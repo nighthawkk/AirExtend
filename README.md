@@ -2,6 +2,8 @@
 
 Turn **any device** — **iPad, iPhone, Android tablet/phone, Android TV, or laptop** — into a wireless extended secondary monitor (bringing an Apple Mac Sidecar / Continuity-style second-screen experience to Windows, Android, and iOS).
 
+> **Try it live in your browser (no install):** [**Launch AirExtend Interactive Demo →**](https://nighthawkk.github.io/AirExtend/)
+
 ---
 
 ## 2-Step Zero-Terminal Quickstart (Windows 10/11)

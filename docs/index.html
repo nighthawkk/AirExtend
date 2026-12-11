@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AirExtend — Interactive Live Features Demo</title>
+    <meta
+      name="description"
+      content="Try AirExtend live in your browser: drag windows across screens onto a wireless iPad, iPhone, Android TV, or laptop, test Touch/Trackpad/Keyboard, live Web Audio & telemetry, and the Host QR dashboard."
+    />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="top-nav">
+      <div class="nav-inner">
+        <a href="#live-desk" class="nav-brand">
+          <img src="./icon.svg" alt="AirExtend" />
+          <div>
+            <strong>AirExtend</strong>
+          </div>
+          <span class="live-pill"><span class="live-dot"></span> Interactive Live Demo</span>
+        </a>
+
+        <nav class="nav-tabs" aria-label="Demo sections">
+          <a href="#live-desk" class="nav-tab active">Live Desk</a>
+          <a href="#telemetry" class="nav-tab">Telemetry</a>
+          <a href="#host-dashboard" class="nav-tab">Host Dashboard</a>
+          <a href="#setup-section" class="nav-tab">Presets &amp; Setup</a>
+        </nav>
+
+        <a
+          class="nav-cta"
+          href="https://github.com/nighthawkk/AirExtend"
+          target="_blank"
+          rel="noopener"
+        >
+          View on GitHub →
+        </a>
+      </div>
+    </header>
+
+    <main class="page-wrap">
+      <!-- Hero & Live Controls -->
+      <section id="live-desk">
+        <div class="hero-header">
+          <div class="hero-copy">
+            <h1>Sidecar-Class Wireless Second Screen, <span>For Any Device.</span></h1>
+            <p>
+              Drag windows from the PC monitor straight onto the wireless receiver, draw on the Touch Pad,
+              type into the Code Editor, play real Web Audio through the stream, and switch device presets live.
+            </p>
+          </div>
+          <div class="hero-controls">
+            <button id="auto-demo-btn" type="button" class="btn primary">▶ Run Auto-Demo</button>
+            <button id="topology-btn" type="button" class="btn active">Mode: Extended</button>
+            <button id="reset-desk-btn" type="button" class="btn">Reset Windows</button>
+          </div>
+        </div>
+
+        <div class="preset-strip" style="margin-top: 16px;">
+          <div class="preset-buttons" role="group" aria-label="Receiver Device Presets">
+            <button type="button" class="btn active" data-preset-btn="tablet">iPad / Tablet</button>
+            <button type="button" class="btn" data-preset-btn="phone">iPhone / Phone</button>
+            <button type="button" class="btn" data-preset-btn="tv">Android TV</button>
+            <button type="button" class="btn" data-preset-btn="laptop">Laptop Browser</button>
+          </div>
+          <div class="preset-url-chip">
+            <span>Auto-detected URL:</span>
+            <code id="preset-url-preview">http://192.168.1.50:8787/</code>
+          </div>
+        </div>
+
+        <!-- Dual-Screen Interactive Desk -->
+        <div class="desk-shell" style="margin-top: 14px;">
+          <div class="desk-tip-bar">
+            <span>
+              <strong>Try dragging</strong> any window title bar across the gap from <code>DISPLAY1</code> → <code>DISPLAY12</code>.
+            </span>
+            <span id="desk-status-label" class="badge ok">WebRTC Connected · VP8 60fps · Opus Audio</span>
+          </div>
+
+          <div class="desk-stage">
+            <!-- Left: Primary Windows PC Monitor -->
+            <div class="monitor-col">
+              <div class="monitor-label-row">
+                <strong>Windows Host PC · <code>\\.\DISPLAY1</code></strong>
+                <span>2560 × 1440 · Primary</span>
+              </div>
+              <div class="pc-bezel">
+                <div id="screen-primary" class="screen-viewport">
+                  <div class="screen-wm">DISPLAY1 · Primary Desktop</div>
+                  <div id="world-primary" class="virtual-world"></div>
+                  <div class="desktop-taskbar">
+                    <div class="taskbar-icons">
+                      <span class="taskbar-pill">Win 11</span>
+                      <span>AirExtend Host :8787</span>
+                    </div>
+                    <span>DISPLAY1</span>
+                  </div>
+                </div>
+              </div>
+              <div class="pc-stand"></div>
+            </div>
+
+            <!-- Center: Wireless WebRTC Link Bridge -->
+            <div class="link-bridge">
+              <div id="bridge-badge" class="bridge-badge">VP8 · 60fps</div>
+              <div id="bridge-line" class="bridge-line"></div>
+              <span class="hud-stats" id="bridge-sub">LAN 5ms · Audio</span>
+            </div>
+
+            <!-- Right: Wireless Receiver Bezel -->
+            <div class="monitor-col">
+              <div class="monitor-label-row">
+                <strong id="receiver-title">Wireless iPad / Tablet · <code>DISPLAY12 ★</code></strong>
+                <span id="receiver-res-label">1920 × 1080 · Touch</span>
+              </div>
+              <div class="receiver-frame-wrap">
+                <div id="receiver-bezel" class="receiver-bezel" data-preset="tablet">
+                  <div class="receiver-camera-pill"></div>
+                  <div id="screen-secondary" class="screen-viewport secondary">
+                    <div id="secondary-wm" class="screen-wm">DISPLAY12 · Wireless Extended</div>
+                    <div id="world-secondary" class="virtual-world"></div>
+
+                    <!-- Virtual Trackpad Layer (visible in trackpad mode) -->
+                    <div id="trackpad-overlay" class="trackpad-overlay hidden"></div>
+                    <div id="cursor-dot" class="cursor-dot hidden" style="left: 50%; top: 50%;"></div>
+
+                    <!-- Floating Client HUD (matches packages/web-client/src/hud.ts) -->
+                    <div id="client-hud" class="client-hud">
+                      <button id="hud-collapse-btn" type="button">Hide ▴</button>
+                      <span id="hud-stats" class="hud-stats">60 fps · 5ms · rx:1420</span>
+                      <select id="hud-monitor-select" aria-label="Target Monitor">
+                        <option value="DISPLAY1">DISPLAY1 (2560x1440)</option>
+                        <option value="DISPLAY12" selected>DISPLAY12 (1920x1080) ★</option>
+                      </select>
+                      <button id="hud-mode-btn" type="button">Mode: Touch</button>
+                      <button id="hud-audio-btn" type="button" class="active">Audio: On</button>
+                      <button id="hud-kb-btn" type="button">Keyboard</button>
+                      <button id="hud-refresh-btn" type="button">Refresh</button>
+                      <button id="hud-disconnect-btn" type="button" class="danger">Disconnect</button>
+                    </div>
+
+                    <!-- On-screen Mini Keyboard Drawer -->
+                    <div id="virtual-kb" class="virtual-kb hidden">
+                      <div class="kb-row">
+                        <button type="button" class="kb-key" data-key="q">q</button>
+                        <button type="button" class="kb-key" data-key="w">w</button>
+                        <button type="button" class="kb-key" data-key="e">e</button>
+                        <button type="button" class="kb-key" data-key="r">r</button>
+                        <button type="button" class="kb-key" data-key="t">t</button>
+                        <button type="button" class="kb-key" data-key="y">y</button>
+                        <button type="button" class="kb-key" data-key="u">u</button>
+                        <button type="button" class="kb-key" data-key="i">i</button>
+                        <button type="button" class="kb-key" data-key="o">o</button>
+                        <button type="button" class="kb-key" data-key="p">p</button>
+                      </div>
+                      <div class="kb-row">
+                        <button type="button" class="kb-key" data-key="a">a</button>
+                        <button type="button" class="kb-key" data-key="s">s</button>
+                        <button type="button" class="kb-key" data-key="d">d</button>
+                        <button type="button" class="kb-key" data-key="f">f</button>
+                        <button type="button" class="kb-key" data-key="g">g</button>
+                        <button type="button" class="kb-key" data-key="h">h</button>
+                        <button type="button" class="kb-key" data-key="j">j</button>
+                        <button type="button" class="kb-key" data-key="k">k</button>
+                        <button type="button" class="kb-key" data-key="l">l</button>
+                        <button type="button" class="kb-key" data-key=";">;</button>
+                      </div>
+                      <div class="kb-row">
+                        <button type="button" class="kb-key wide" data-key=" ">Space</button>
+                        <button type="button" class="kb-key wide" data-key="ENTER">Enter ↵</button>
+                        <button type="button" class="kb-key" data-key="BACKSPACE">⌫</button>
+                        <button type="button" class="kb-key" data-key="CLOSE">Done</button>
+                      </div>
+                    </div>
+
+                    <div id="receiver-toast" class="receiver-toast hidden"></div>
+
+                    <!-- Disconnected Connect Screen (matches packages/web-client/index.html) -->
+                    <div id="connect-overlay" class="connect-overlay hidden">
+                      <div class="connect-mini-card">
+                        <h3>
+                          <img src="./icon.svg" alt="" width="22" height="22" style="border-radius: 5px;" />
+                          AirExtend Client
+                        </h3>
+                        <div class="connect-form-grid">
+                          <label class="full">
+                            <span>Host Address</span>
+                            <input id="conn-host" type="text" value="192.168.1.50:8787" />
+                          </label>
+                          <label>
+                            <span>Device Preset</span>
+                            <select id="conn-preset">
+                              <option value="tablet" selected>iPad / Tablet</option>
+                              <option value="phone">iPhone / Phone</option>
+                              <option value="tv">Android TV</option>
+                              <option value="laptop">Laptop</option>
+                            </select>
+                          </label>
+                          <label>
+                            <span>Target FPS</span>
+                            <select id="conn-fps">
+                              <option value="60" selected>60 fps</option>
+                              <option value="30">30 fps</option>
+                            </select>
+                          </label>
+                          <label>
+                            <span>Encoder</span>
+                            <select id="conn-encoder">
+                              <option value="vp8" selected>VP8 (60fps)</option>
+                              <option value="nvenc">H.264 NVENC</option>
+                              <option value="x264">H.264 x264</option>
+                            </select>
+                          </label>
+                          <label>
+                            <span>Resolution</span>
+                            <select id="conn-res">
+                              <option value="1280" selected>1280px (Fast)</option>
+                              <option value="1600">1600px</option>
+                              <option value="0">Native</option>
+                            </select>
+                          </label>
+                        </div>
+                        <button id="connect-display-btn" type="button" class="btn primary" style="justify-content: center;">
+                          Connect Display
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="desktop-taskbar">
+                      <div class="taskbar-icons">
+                        <span class="taskbar-pill">AirExtend</span>
+                        <span id="receiver-taskbar-mode">Extended Screen</span>
+                      </div>
+                      <span id="receiver-taskbar-id">DISPLAY12</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="tv-feet"><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Telemetry & Protocol Feed -->
+          <div id="telemetry" class="telemetry-grid">
+            <div class="panel-card">
+              <div class="panel-header">
+                <h3>Real-Time Stream Telemetry (FPS &amp; Latency)</h3>
+                <span id="tel-summary" class="badge">60 fps · 5.2 ms</span>
+              </div>
+              <canvas id="telemetry-canvas" class="spark-canvas" width="460" height="94"></canvas>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <h3>Live Binary DataChannel &amp; WebRTC Inspector</h3>
+                <span class="badge ok">@airextend/protocol</span>
+              </div>
+              <div id="packet-log" class="packet-log" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Windows Host Dashboard (/host) -->
+      <section id="host-dashboard">
+        <div class="section-head">
+          <div>
+            <h2>Interactive Windows Host Dashboard (<code>/host</code>)</h2>
+            <p>
+              Automatically opens when you launch AirExtend on Windows — inspect system readiness,
+              trigger 1-click display tools, and scan Standard or Android TV QR codes.
+            </p>
+          </div>
+          <span class="badge">http://127.0.0.1:8787/host</span>
+        </div>
+
+        <div class="host-wrap">
+          <div class="panel-card">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+              <div>
+                <h3 style="margin: 0; font-size: 18px;">AirExtend Host — DESKTOP-NIGHTHAWK</h3>
+                <p style="margin: 4px 0 0; color: var(--muted); font-size: 13px;">
+                  Wireless Secondary Monitor · Port 8787 · PIN: <code>None</code>
+                </p>
+              </div>
+              <button type="button" class="btn" id="host-open-local-btn">Test Client Locally</button>
+            </div>
+
+            <div class="checklist">
+              <div class="check-item">
+                <span class="badge ok">READY</span>
+                <strong>Video Capture</strong>
+                <p id="chk-encoder" style="margin: 4px 0 0; color: var(--muted); font-size: 12px;">
+                  ddagrab + VP8 (Multi-Thread) / NVENC
+                </p>
+              </div>
+              <div class="check-item">
+                <span id="chk-display-badge" class="badge ok">READY</span>
+                <strong>Extended Display</strong>
+                <p id="chk-display-desc" style="margin: 4px 0 0; color: var(--muted); font-size: 12px;">
+                  Secondary virtual monitor active (DISPLAY12)
+                </p>
+              </div>
+              <div class="check-item">
+                <span class="badge ok">READY</span>
+                <strong>System Audio</strong>
+                <p style="margin: 4px 0 0; color: var(--muted); font-size: 12px;">
+                  WASAPI Loopback 48kHz → Opus
+                </p>
+              </div>
+              <div class="check-item">
+                <span class="badge ok">READY</span>
+                <strong>Wi-Fi / Hotspot</strong>
+                <p style="margin: 4px 0 0; color: var(--muted); font-size: 12px;">
+                  2 reachable addresses (LAN + Hotspot)
+                </p>
+              </div>
+            </div>
+
+            <div class="actions-bar">
+              <button type="button" class="btn primary" data-host-action="open-display-settings">
+                Open Windows Display Settings
+              </button>
+              <button type="button" class="btn" data-host-action="open-vdd">
+                Launch Virtual Display Control
+              </button>
+              <button type="button" class="btn" data-host-action="create-shortcut">
+                Create Desktop Shortcut
+              </button>
+              <button type="button" class="btn" data-host-action="refresh">
+                Refresh Status
+              </button>
+            </div>
+            <div id="host-action-msg" class="action-msg">
+              Click any Windows host action above to preview how /host controls your local setup.
+            </div>
+          </div>
+
+          <div class="endpoints-grid">
+            <div class="panel-card endpoint-card">
+              <div class="qr-box" id="qr-container-0"></div>
+              <div class="ep-info">
+                <span class="badge">Home / Office Wi-Fi</span>
+                <h3 id="ep-url-0">http://192.168.1.50:8787</h3>
+                <p style="margin: 0; color: var(--muted); font-size: 12.5px;">Interface: Wi-Fi (192.168.1.50)</p>
+                <div class="ep-actions">
+                  <button type="button" class="btn" data-copy-ep="0">Copy URL</button>
+                  <button type="button" class="btn" data-toggle-tv="0">Show Android TV QR</button>
+                  <button type="button" class="btn" data-open-client="0">Open Client</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-card endpoint-card">
+              <div class="qr-box" id="qr-container-1"></div>
+              <div class="ep-info">
+                <span class="badge">Windows Mobile Hotspot</span>
+                <h3 id="ep-url-1">http://192.168.137.1:8787</h3>
+                <p style="margin: 0; color: var(--muted); font-size: 12.5px;">Interface: Local Area Connection* 10</p>
+                <div class="ep-actions">
+                  <button type="button" class="btn" data-copy-ep="1">Copy URL</button>
+                  <button type="button" class="btn" data-toggle-tv="1">Show Android TV QR</button>
+                  <button type="button" class="btn" data-open-client="1">Open Client</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3 style="margin: 0; font-size: 16px;">Detected Windows Displays</h3>
+            <p style="margin: 6px 0 0; color: var(--muted); font-size: 13px;">
+              Virtual Display Driver: <span class="badge ok">Installed (IddSampleDriver / Virtual Display Driver)</span>
+            </p>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>ID</th><th>Name</th><th>Geometry</th><th>Role</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>\\.\DISPLAY1</code></td>
+                    <td>Primary Monitor</td>
+                    <td>2560 × 1440 @ (0, 0)</td>
+                    <td>Primary</td>
+                  </tr>
+                  <tr>
+                    <td><code>\\.\DISPLAY12</code></td>
+                    <td>IddSampleDriver Virtual Display</td>
+                    <td>1920 × 1080 @ (2560, 0)</td>
+                    <td>Virtual Extended ★</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Presets & 2-Step Install Section -->
+      <section id="setup-section">
+        <div class="section-head">
+          <div>
+            <h2>Device Presets &amp; 2-Step Windows Setup</h2>
+            <p>
+              Same zero-friction architecture across iPad, iPhone, Android, Android TV, and Windows.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-2">
+          <div class="panel-card">
+            <span class="badge ok">2-Step Zero-Terminal Setup</span>
+            <h3 style="margin: 8px 0 0; font-size: 17px;">Run AirExtend on Your Windows 10/11 PC</h3>
+            <ol class="step-list">
+              <li>
+                Double-click <code>Install-AirExtend.bat</code> once to install FFmpeg, the signed Virtual
+                Display Driver, WASAPI audio loopback, firewall rules, and Desktop shortcut.
+              </li>
+              <li>
+                Double-click <strong>AirExtend</strong> on your Desktop (or <code>Start-AirExtend.bat</code>),
+                then scan the QR code from any phone, tablet, TV, or laptop.
+              </li>
+            </ol>
+            <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <a
+                class="btn primary"
+                href="https://github.com/nighthawkk/AirExtend"
+                target="_blank"
+                rel="noopener"
+              >
+                Download / Star on GitHub
+              </a>
+              <a
+                class="btn"
+                href="https://github.com/nighthawkk/AirExtend#readme"
+                target="_blank"
+                rel="noopener"
+              >
+                Read Full Setup Guide
+              </a>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <span class="badge">Cross-Platform Stack</span>
+            <h3 style="margin: 8px 0 0; font-size: 17px;">Supported Hosts &amp; Receivers</h3>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>Host</th><th>Extended Display</th><th>Input Back</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Windows 10/11</strong></td>
+                    <td>Yes (IddCx Virtual Display)</td>
+                    <td>Touch, Trackpad, Keyboard</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Android 14–16+</strong></td>
+                    <td>Yes (Shizuku, no root)</td>
+                    <td>Touch &amp; Mouse Injection</td>
+                  </tr>
+                  <tr>
+                    <td><strong>iPhone (iOS)</strong></td>
+                    <td>ReplayKit Screen Mirror</td>
+                    <td>Bluetooth HID</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <p class="footer-note" style="margin-top: 28px;">
+          AirExtend Live Interactive Demo · Built from
+          <a href="https://github.com/nighthawkk/AirExtend" target="_blank" rel="noopener">github.com/nighthawkk/AirExtend</a>
+          · Runs 100% locally in your browser without sending data anywhere.
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
