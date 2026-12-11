@@ -4,6 +4,8 @@ Turn **any device** — **iPad, iPhone, Android tablet/phone, Android TV, or lap
 
 > **Try it live in your browser (no install):** [**Launch AirExtend Interactive Demo →**](https://nighthawkk.github.io/AirExtend/)
 
+[![AirExtend Interactive Live Demo](docs/demo-preview.gif)](https://nighthawkk.github.io/AirExtend/)
+
 ---
 
 ## 2-Step Zero-Terminal Quickstart (Windows 10/11)
