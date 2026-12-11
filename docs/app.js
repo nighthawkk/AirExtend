@@ -53,27 +53,27 @@ const INITIAL_WINDOWS = [
     id: "editor",
     title: "webrtc-session.ts — Editor",
     x: 4,
-    y: 5,
-    w: 56,
-    h: 58,
+    y: 4,
+    w: 62,
+    h: 48,
     z: 2,
   },
   {
     id: "audio",
     title: "WASAPI Audio → Opus 48kHz",
-    x: 40,
-    y: 54,
-    w: 54,
+    x: 34,
+    y: 55,
+    w: 62,
     h: 41,
     z: 3,
   },
   {
     id: "pad",
     title: "Touch & Stylus Pad (SendInput)",
-    x: 110,
-    y: 17,
-    w: 78,
-    h: 68,
+    x: 108,
+    y: 23,
+    w: 84,
+    h: 70,
     z: 4,
   },
 ];
@@ -92,7 +92,7 @@ const state = {
   resSetting: "1280",
   zCounter: 10,
   focusedWinId: "pad",
-  codeText: `// AirExtend WebRTC Track Sync\nvideoTrack.onSourceChanged.execute(header);\naudioLoopback.pipe("opus@48kHz");\n// Try editing or dragging this window ->`,
+  codeText: `// AirExtend WebRTC Track Sync\nvideoTrack.sync(rtpHeader);\naudioLoopback.pipe("opus@48kHz");\n// Edit or drag this window ->`,
   windows: INITIAL_WINDOWS.map((w) => ({ ...w })),
   rxPkts: 1420,
   decPkts: 1420,
@@ -171,6 +171,7 @@ function logPacket(tag, detail) {
   line.appendChild(tagSpan);
   line.appendChild(document.createTextNode(`  ${detail}`));
   packetLog.prepend(line);
+  packetLog.scrollTop = 0;
   while (packetLog.children.length > 26) {
     packetLog.removeChild(packetLog.lastChild);
   }
@@ -930,8 +931,8 @@ autoDemoBtn.addEventListener("click", () => {
       const t = Math.min(1, elapsed / 3.0);
       const ease = 1 - Math.pow(1 - t, 3);
       if (editorWin) {
-        editorWin.x = 4 + ease * 106;
-        editorWin.y = 5 + ease * 4;
+        editorWin.x = 4 + ease * 104;
+        editorWin.y = 4 + ease * 19;
         focusWindow("editor");
       }
     } else if (elapsed < 5.6) {
@@ -958,7 +959,8 @@ autoDemoBtn.addEventListener("click", () => {
       const t = Math.min(1, (elapsed - 8.0) / 2.0);
       const ease = 1 - Math.pow(1 - t, 3);
       if (editorWin) {
-        editorWin.x = 110 - ease * 106;
+        editorWin.x = 108 - ease * 104;
+        editorWin.y = 23 - ease * 19;
         syncWindowPositions();
       }
     } else {
